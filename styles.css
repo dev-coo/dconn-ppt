@@ -1,0 +1,812 @@
+/* =========================================================
+   디커넥트 / 모각코 / 라운지J 소개 — 단일 페이지 슬라이드
+   디자인 컨셉: 카페 매거진 × 개발자 미니멀리즘
+   ========================================================= */
+
+:root {
+  /* color */
+  --c-bg:        #FAF7F2;
+  --c-bg-deep:  #F1ECE2;
+  --c-wood-l:   #D9C4A9;
+  --c-wood-m:   #A87B5A;
+  --c-wood-d:   #6B4F38;
+  --c-green:    #00682E;
+  --c-green-l:  #2E8B53;
+  --c-ink:      #1A1A1A;
+  --c-ink-2:    #5C5C5C;
+  --c-ink-3:    #8A8478;
+  --c-line:     rgba(107, 79, 56, 0.18);
+
+  /* typography */
+  --f-display: "Hahmlet", "Noto Serif KR", serif;
+  --f-body:    "Pretendard", "Pretendard Variable", system-ui, sans-serif;
+  --f-mono:    "JetBrains Mono", ui-monospace, monospace;
+
+  /* spacing — 슬라이드 풀스크린 안 padding */
+  --pad-x: clamp(48px, 7vw, 112px);
+  --pad-y: clamp(40px, 6vh, 88px);
+
+  /* motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--c-bg);
+  color: var(--c-ink);
+  font-family: var(--f-body);
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  scroll-snap-type: y mandatory;
+  overflow-y: scroll;
+  overflow-x: hidden;
+  height: 100vh;
+  background-image:
+    radial-gradient(at 12% 8%, rgba(168, 123, 90, 0.05), transparent 45%),
+    radial-gradient(at 88% 92%, rgba(0, 104, 46, 0.04), transparent 50%);
+}
+
+/* 미세한 노이즈 텍스처 — 종이 같은 느낌 */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.035;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* =========================================================
+   슬라이드 (섹션) 공통
+   ========================================================= */
+
+.slide {
+  position: relative;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  min-height: 100vh;
+  height: 100vh;
+  width: 100%;
+  padding: var(--pad-y) var(--pad-x);
+  display: grid;
+  overflow: hidden;
+}
+
+/* 큰 챕터 번호 — 배경의 시각 요소 */
+.slide__big-numeral {
+  position: absolute;
+  top: 50%;
+  right: -3vw;
+  transform: translateY(-50%);
+  font-family: var(--f-display);
+  font-weight: 200;
+  font-size: clamp(280px, 38vw, 720px);
+  line-height: 0.85;
+  color: var(--c-wood-l);
+  opacity: 0.18;
+  letter-spacing: -0.04em;
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+}
+
+/* 작은 챕터 인디케이터 — 좌상단 */
+.slide__chapter {
+  position: absolute;
+  top: var(--pad-y);
+  left: var(--pad-x);
+  font-family: var(--f-mono);
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  color: var(--c-wood-d);
+  text-transform: uppercase;
+  z-index: 2;
+}
+.slide__chapter::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background: var(--c-green);
+  border-radius: 50%;
+  margin-right: 12px;
+  vertical-align: 2px;
+}
+
+/* 우측 하단 워터마크 — 모든 슬라이드 공통 */
+.watermark {
+  position: fixed;
+  right: 24px;
+  bottom: 20px;
+  font-family: var(--f-mono);
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  color: var(--c-wood-d);
+  opacity: 0.55;
+  z-index: 100;
+  pointer-events: none;
+}
+
+/* 진행 인디케이터 — 좌측 세로 */
+.progress {
+  position: fixed;
+  left: 24px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  z-index: 100;
+}
+.progress button {
+  appearance: none;
+  border: none;
+  width: 24px;
+  height: 1px;
+  background: var(--c-wood-d);
+  opacity: 0.25;
+  cursor: pointer;
+  padding: 8px 0;
+  background-clip: content-box;
+  transition: opacity 0.4s var(--ease-out), width 0.4s var(--ease-out);
+}
+.progress button:hover { opacity: 0.6; }
+.progress button.is-active {
+  opacity: 1;
+  width: 40px;
+  background: var(--c-green);
+}
+
+/* 슬라이드 내용 등장 애니메이션 (활성 슬라이드만) */
+.slide__inner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  display: grid;
+}
+.slide.is-active .reveal {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.9s var(--ease-out), transform 0.9s var(--ease-out);
+}
+.reveal:nth-child(1) { transition-delay: 0.05s; }
+.reveal:nth-child(2) { transition-delay: 0.18s; }
+.reveal:nth-child(3) { transition-delay: 0.31s; }
+.reveal:nth-child(4) { transition-delay: 0.44s; }
+.reveal:nth-child(5) { transition-delay: 0.57s; }
+
+/* =========================================================
+   슬라이드 1 — 인트로
+   ========================================================= */
+
+.slide--intro .slide__inner {
+  grid-template-columns: 1fr;
+  align-content: center;
+  justify-items: start;
+  gap: 0;
+}
+.intro__eyebrow {
+  font-family: var(--f-mono);
+  font-size: 12px;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--c-wood-d);
+  margin-bottom: 32px;
+}
+.intro__title {
+  font-family: var(--f-display);
+  font-weight: 500;
+  font-size: clamp(120px, 16vw, 260px);
+  line-height: 0.92;
+  letter-spacing: -0.04em;
+  color: var(--c-ink);
+  margin: 0;
+  position: relative;
+}
+.intro__title .dot { color: var(--c-green); }
+.intro__sub {
+  font-family: var(--f-display);
+  font-weight: 300;
+  font-size: clamp(28px, 3vw, 44px);
+  color: var(--c-wood-d);
+  margin-top: 8px;
+  letter-spacing: -0.01em;
+}
+.intro__sub .at {
+  font-family: var(--f-mono);
+  font-size: 0.7em;
+  color: var(--c-green);
+  margin-right: 4px;
+  vertical-align: 2px;
+}
+.intro__caption {
+  margin-top: 56px;
+  font-size: 14px;
+  color: var(--c-ink-2);
+  letter-spacing: 0.02em;
+}
+.intro__rule {
+  width: 64px;
+  height: 1px;
+  background: var(--c-green);
+  margin: 56px 0 0;
+}
+
+/* 키보드 힌트 (인트로 우하단) */
+.kbd-hint {
+  position: absolute;
+  right: var(--pad-x);
+  bottom: var(--pad-y);
+  font-family: var(--f-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: var(--c-ink-3);
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  z-index: 2;
+}
+.kbd {
+  display: inline-block;
+  min-width: 22px;
+  padding: 3px 7px;
+  border: 1px solid var(--c-line);
+  border-radius: 4px;
+  font-size: 11px;
+  background: rgba(255,255,255,0.4);
+  text-align: center;
+}
+
+/* =========================================================
+   슬라이드 2 — 모각코란?
+   ========================================================= */
+
+.slide--what .slide__inner {
+  grid-template-columns: minmax(280px, 40%) 1fr;
+  grid-template-rows: 1fr;
+  gap: clamp(40px, 6vw, 96px);
+  align-items: center;
+}
+.what__text h2 {
+  font-family: var(--f-display);
+  font-weight: 500;
+  font-size: clamp(88px, 11vw, 180px);
+  line-height: 0.92;
+  margin: 0 0 24px;
+  letter-spacing: -0.03em;
+}
+.what__text h2 .dot { color: var(--c-green); }
+.what__text .lead {
+  font-size: clamp(20px, 1.8vw, 28px);
+  font-weight: 500;
+  color: var(--c-ink);
+  margin: 0 0 12px;
+}
+.what__text .desc {
+  color: var(--c-ink-2);
+  font-size: 15px;
+  line-height: 1.7;
+  max-width: 30ch;
+}
+.what__text .desc span {
+  display: block;
+}
+.what__text .desc span + span { margin-top: 4px; }
+
+/* =========================================================
+   캐러셀 (슬라이드 2, 3 공통)
+   ========================================================= */
+
+.carousel {
+  position: relative;
+  height: clamp(360px, 64vh, 640px);
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--c-bg-deep);
+  box-shadow: 0 30px 80px -40px rgba(107, 79, 56, 0.45);
+}
+.carousel__track {
+  position: absolute;
+  inset: 0;
+}
+.carousel__slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.7s var(--ease-out);
+  background-size: cover;
+  background-position: center;
+}
+.carousel__slide.is-active { opacity: 1; }
+
+.carousel__nav {
+  position: absolute;
+  bottom: 18px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  z-index: 2;
+}
+.carousel__dot {
+  appearance: none;
+  border: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.65);
+  cursor: pointer;
+  padding: 0;
+  transition: all 0.35s var(--ease-out);
+  box-shadow: 0 1px 2px rgba(0,0,0,0.25);
+}
+.carousel__dot.is-active {
+  background: var(--c-green);
+  width: 24px;
+  border-radius: 4px;
+}
+
+.carousel__counter {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  font-family: var(--f-mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  color: rgba(255,255,255,0.85);
+  background: rgba(0,0,0,0.35);
+  padding: 6px 12px;
+  border-radius: 20px;
+  backdrop-filter: blur(8px);
+  z-index: 2;
+}
+
+.carousel__arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.85);
+  border: none;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  z-index: 2;
+  opacity: 0;
+  transition: opacity 0.3s var(--ease-out), transform 0.3s var(--ease-out);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+}
+.carousel:hover .carousel__arrow { opacity: 0.95; }
+.carousel__arrow:hover { transform: translateY(-50%) scale(1.08); }
+.carousel__arrow--prev { left: 16px; }
+.carousel__arrow--next { right: 16px; }
+.carousel__arrow svg { width: 18px; height: 18px; }
+
+/* 캐러셀 옆 카테고리 칩 (슬라이드 3) */
+.chips {
+  display: flex;
+  gap: 10px;
+  margin-top: 24px;
+  flex-wrap: wrap;
+}
+.chip {
+  font-family: var(--f-body);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 8px 16px;
+  border: 1.5px solid var(--c-green);
+  border-radius: 100px;
+  color: var(--c-green);
+  background: transparent;
+  letter-spacing: 0.02em;
+}
+
+/* =========================================================
+   슬라이드 3 — 무엇을 해왔나
+   ========================================================= */
+
+.slide--activities .slide__inner {
+  grid-template-columns: 1fr;
+  grid-template-rows: auto 1fr auto;
+  gap: 24px;
+  align-content: center;
+}
+.activities__header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.activities__header h2 {
+  font-family: var(--f-display);
+  font-weight: 500;
+  font-size: clamp(64px, 8vw, 140px);
+  line-height: 0.95;
+  margin: 0;
+  letter-spacing: -0.03em;
+}
+.activities__count {
+  font-family: var(--f-mono);
+  font-size: 13px;
+  color: var(--c-ink-2);
+  letter-spacing: 0.12em;
+}
+.activities__count strong {
+  color: var(--c-green);
+  font-weight: 600;
+}
+
+/* =========================================================
+   슬라이드 4 — 스터디
+   ========================================================= */
+
+.slide--studies .slide__inner {
+  grid-template-columns: 1fr;
+  grid-template-rows: auto 1fr;
+  gap: clamp(40px, 5vw, 80px);
+  align-content: center;
+}
+.studies__header h2 {
+  font-family: var(--f-display);
+  font-weight: 500;
+  font-size: clamp(88px, 11vw, 180px);
+  line-height: 0.92;
+  margin: 0;
+  letter-spacing: -0.03em;
+}
+.studies__header .lead {
+  font-size: 16px;
+  color: var(--c-ink-2);
+  margin-top: 12px;
+  letter-spacing: 0.01em;
+}
+.studies__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(16px, 1.8vw, 28px);
+  align-items: stretch;
+}
+.study {
+  position: relative;
+  padding: clamp(28px, 3vw, 44px) clamp(24px, 2.4vw, 36px);
+  background: linear-gradient(140deg, var(--c-wood-l) 0%, #E6D5B8 100%);
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 280px;
+  transition: transform 0.5s var(--ease-out), box-shadow 0.5s var(--ease-out);
+}
+.study:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 24px 50px -28px rgba(107,79,56,0.55);
+}
+.study__num {
+  font-family: var(--f-mono);
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  color: var(--c-wood-d);
+  opacity: 0.7;
+}
+.study__num::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background: var(--c-green);
+  border-radius: 50%;
+  margin-right: 10px;
+  vertical-align: 1px;
+}
+.study__name {
+  font-family: var(--f-display);
+  font-weight: 500;
+  font-size: clamp(28px, 2.5vw, 38px);
+  line-height: 1.1;
+  color: var(--c-ink);
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+
+/* =========================================================
+   슬라이드 5 — 라운지J 이용 안내
+   ========================================================= */
+
+.slide--pricing .slide__inner {
+  grid-template-columns: 1fr;
+  grid-template-rows: auto 1fr auto;
+  gap: clamp(32px, 4vw, 56px);
+  align-content: center;
+}
+.pricing__header h2 {
+  font-family: var(--f-display);
+  font-weight: 500;
+  font-size: clamp(88px, 11vw, 180px);
+  line-height: 0.92;
+  margin: 0;
+  letter-spacing: -0.03em;
+}
+.pricing__header .lead {
+  font-size: 16px;
+  color: var(--c-ink-2);
+  margin-top: 12px;
+}
+.pricing__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(20px, 2vw, 36px);
+}
+.price-card {
+  position: relative;
+  padding: clamp(32px, 3.4vw, 52px);
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 320px;
+  background: linear-gradient(160deg, var(--c-wood-l) 0%, #E6D5B8 100%);
+}
+.price-card--featured {
+  background: linear-gradient(160deg, #ECF4EE 0%, #DCEEDF 100%);
+  border: 1.5px solid var(--c-green);
+}
+.price-card__label {
+  font-family: var(--f-mono);
+  font-size: 12px;
+  letter-spacing: 0.22em;
+  color: var(--c-wood-d);
+  text-transform: uppercase;
+  margin-bottom: 28px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.price-card--featured .price-card__label { color: var(--c-green); }
+.price-card__badge {
+  display: inline-block;
+  background: var(--c-green);
+  color: #fff;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-family: var(--f-mono);
+}
+.price-card__price {
+  font-family: var(--f-display);
+  font-weight: 500;
+  font-size: clamp(48px, 5.5vw, 88px);
+  line-height: 1;
+  color: var(--c-ink);
+  margin: 0;
+  letter-spacing: -0.03em;
+}
+.price-card__price .won {
+  font-size: 0.4em;
+  margin-left: 4px;
+  vertical-align: 0.5em;
+  color: var(--c-ink-2);
+  font-weight: 400;
+}
+.price-card__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 14px 0;
+  border-bottom: 1px dashed rgba(0,104,46,0.25);
+}
+.price-card__row:last-of-type { border-bottom: none; }
+.price-card__row .role {
+  font-family: var(--f-mono);
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  color: var(--c-wood-d);
+}
+.price-card__row .amt {
+  font-family: var(--f-display);
+  font-weight: 500;
+  font-size: clamp(28px, 2.6vw, 40px);
+  color: var(--c-ink);
+  letter-spacing: -0.02em;
+}
+.price-card__row .amt .won {
+  font-size: 0.55em;
+  margin-left: 2px;
+  color: var(--c-ink-2);
+}
+.price-card__note {
+  font-size: 13px;
+  color: var(--c-ink-2);
+  margin-top: 20px;
+  line-height: 1.5;
+}
+.pricing__footer {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--f-mono);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  color: var(--c-wood-d);
+  text-transform: uppercase;
+  padding-top: 16px;
+  border-top: 1px solid var(--c-line);
+}
+
+/* =========================================================
+   슬라이드 6 — 모각 캠프! (포스터)
+   ========================================================= */
+
+.slide--camp .slide__inner {
+  grid-template-columns: minmax(280px, 40%) 1fr;
+  grid-template-rows: 1fr;
+  gap: clamp(40px, 5vw, 80px);
+  align-items: center;
+}
+.camp__text h2 {
+  font-family: var(--f-display);
+  font-weight: 500;
+  font-size: clamp(56px, 6.5vw, 110px);
+  line-height: 0.95;
+  margin: 0 0 16px;
+  letter-spacing: -0.03em;
+  color: var(--c-green);
+}
+.camp__text .theme {
+  font-family: var(--f-display);
+  font-weight: 300;
+  font-size: clamp(20px, 1.8vw, 26px);
+  color: var(--c-wood-d);
+  margin: 0 0 40px;
+  font-style: italic;
+}
+.camp__info {
+  display: grid;
+  gap: 14px;
+}
+.info-row {
+  display: grid;
+  grid-template-columns: 84px 1fr;
+  gap: 16px;
+  align-items: baseline;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--c-line);
+}
+.info-row .k {
+  font-family: var(--f-mono);
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  color: var(--c-wood-d);
+  text-transform: uppercase;
+}
+.info-row .v {
+  font-size: 15px;
+  color: var(--c-ink);
+  font-weight: 500;
+}
+.camp__poster {
+  position: relative;
+  height: 100%;
+  display: grid;
+  place-items: center;
+}
+.camp__poster img {
+  max-height: min(78vh, 720px);
+  max-width: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 14px;
+  box-shadow: 0 40px 100px -40px rgba(107,79,56,0.55),
+              0 0 0 1px rgba(107,79,56,0.08);
+}
+
+/* =========================================================
+   슬라이드 7 — 신청 (QR)
+   ========================================================= */
+
+.slide--apply .slide__inner {
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr;
+  gap: clamp(40px, 5vw, 96px);
+  align-items: center;
+}
+.apply__text h2 {
+  font-family: var(--f-display);
+  font-weight: 500;
+  font-size: clamp(96px, 12vw, 200px);
+  line-height: 0.9;
+  margin: 0 0 12px;
+  letter-spacing: -0.04em;
+  color: var(--c-green);
+}
+.apply__text .lead {
+  font-family: var(--f-display);
+  font-weight: 300;
+  font-size: clamp(20px, 1.8vw, 26px);
+  color: var(--c-wood-d);
+  margin: 0 0 48px;
+}
+.apply__qr {
+  display: grid;
+  place-items: center;
+  gap: 20px;
+}
+.apply__qr-frame {
+  padding: clamp(20px, 2vw, 36px);
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 32px 72px -36px rgba(107,79,56,0.45),
+              0 0 0 1px rgba(107,79,56,0.08);
+  position: relative;
+}
+.apply__qr-frame img {
+  display: block;
+  width: clamp(220px, 26vw, 360px);
+  height: auto;
+  image-rendering: pixelated;
+}
+.apply__qr-frame::before,
+.apply__qr-frame::after {
+  content: "";
+  position: absolute;
+  width: 32px;
+  height: 32px;
+  border: 2px solid var(--c-green);
+}
+.apply__qr-frame::before {
+  top: -8px;
+  left: -8px;
+  border-right: none;
+  border-bottom: none;
+  border-top-left-radius: 6px;
+}
+.apply__qr-frame::after {
+  bottom: -8px;
+  right: -8px;
+  border-left: none;
+  border-top: none;
+  border-bottom-right-radius: 6px;
+}
+.apply__qr-caption {
+  font-family: var(--f-mono);
+  font-size: 12px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--c-wood-d);
+}
+
+/* =========================================================
+   반응형 (라운지 큰 화면 외 / 모바일 점검용)
+   ========================================================= */
+
+@media (max-width: 900px) {
+  .slide--what .slide__inner,
+  .slide--camp .slide__inner,
+  .slide--apply .slide__inner {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto;
+    gap: 32px;
+  }
+  .studies__grid { grid-template-columns: repeat(2, 1fr); }
+  .pricing__grid { grid-template-columns: 1fr; }
+  .progress { display: none; }
+  .slide__big-numeral { display: none; }
+}
