@@ -16,3 +16,8 @@ stitch_screens/
 .vscode/
 .idea/
 *.swp
+
+# Claude / 작업 도구
+.claude/
+.brainstorm/
+node_modules/

@@ -419,39 +419,106 @@ body::before {
 }
 
 /* =========================================================
-   슬라이드 3 — 무엇을 해왔나
+   슬라이드 3 — 무엇을 해왔나 (TRACK 도입부)
    ========================================================= */
 
-.slide--activities .slide__inner {
+.slide--track .slide__inner {
   grid-template-columns: 1fr;
-  grid-template-rows: auto 1fr auto;
-  gap: 24px;
+  grid-template-rows: auto auto auto;
+  gap: clamp(24px, 3vw, 44px);
   align-content: center;
+  justify-items: start;
 }
-.activities__header {
+.track__header {
   display: flex;
-  align-items: baseline;
+  align-items: flex-end;
   justify-content: space-between;
   gap: 24px;
   flex-wrap: wrap;
 }
-.activities__header h2 {
+.track__header h2 {
   font-family: var(--f-display);
   font-weight: 500;
-  font-size: clamp(64px, 8vw, 140px);
-  line-height: 0.95;
+  font-size: clamp(72px, 9vw, 160px);
+  line-height: 0.9;
   margin: 0;
   letter-spacing: -0.03em;
 }
-.activities__count {
+.track__count {
   font-family: var(--f-mono);
   font-size: 13px;
   color: var(--c-ink-2);
   letter-spacing: 0.12em;
+  padding-bottom: 12px;
 }
-.activities__count strong {
+.track__count strong {
   color: var(--c-green);
   font-weight: 600;
+}
+.track__lead {
+  font-size: clamp(16px, 1.5vw, 20px);
+  line-height: 1.7;
+  color: var(--c-ink-2);
+  max-width: 46ch;
+}
+
+/* =========================================================
+   카테고리 갤러리 슬라이드 (자동 생성)
+   ========================================================= */
+
+.slide--gallery .slide__inner {
+  grid-template-columns: 1fr;
+  grid-template-rows: auto 1fr;
+  gap: clamp(20px, 2.4vw, 36px);
+  align-content: stretch;
+}
+.gallery__header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.gallery__header h2 {
+  font-family: var(--f-display);
+  font-weight: 500;
+  font-size: clamp(56px, 7vw, 120px);
+  line-height: 0.95;
+  margin: 0;
+  letter-spacing: -0.03em;
+}
+.gallery__meta {
+  font-family: var(--f-mono);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  color: var(--c-wood-d);
+  text-transform: uppercase;
+}
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 4), 1fr);
+  grid-auto-rows: 1fr;
+  gap: clamp(10px, 1vw, 18px);
+  min-height: 0;
+  height: 100%;
+}
+.gallery__item {
+  position: relative;
+  background-size: cover;
+  background-position: center;
+  background-color: var(--c-bg-deep);
+  border-radius: 10px;
+  min-height: 0;
+  box-shadow: 0 16px 40px -28px rgba(107, 79, 56, 0.55),
+              0 0 0 1px rgba(107, 79, 56, 0.06);
+  transition: opacity 0.8s var(--ease-out), transform 0.8s var(--ease-out),
+              box-shadow 0.4s var(--ease-out);
+}
+.slide--gallery.is-active .gallery__item:hover {
+  transform: translateY(-3px) scale(1.012);
+  box-shadow: 0 24px 50px -24px rgba(107, 79, 56, 0.6),
+              0 0 0 1px rgba(0, 104, 46, 0.25);
+  z-index: 1;
 }
 
 /* =========================================================
@@ -532,14 +599,14 @@ body::before {
 
 .slide--pricing .slide__inner {
   grid-template-columns: 1fr;
-  grid-template-rows: auto 1fr auto;
-  gap: clamp(32px, 4vw, 56px);
+  grid-template-rows: auto 1fr;
+  gap: clamp(28px, 4vh, 56px);
   align-content: center;
 }
 .pricing__header h2 {
   font-family: var(--f-display);
   font-weight: 500;
-  font-size: clamp(88px, 11vw, 180px);
+  font-size: clamp(64px, 8vw, 132px);
   line-height: 0.92;
   margin: 0;
   letter-spacing: -0.03em;
@@ -548,106 +615,112 @@ body::before {
   font-size: 16px;
   color: var(--c-ink-2);
   margin-top: 12px;
+  letter-spacing: 0.01em;
 }
-.pricing__grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: clamp(20px, 2vw, 36px);
-}
-.price-card {
-  position: relative;
-  padding: clamp(32px, 3.4vw, 52px);
-  border-radius: 16px;
+
+/* 에디토리얼 2단 — 좌 카피 / 우 큰 숫자 */
+.pricing__body {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  min-height: 320px;
-  background: linear-gradient(160deg, var(--c-wood-l) 0%, #E6D5B8 100%);
+  justify-content: center;
+  gap: clamp(22px, 3vh, 40px);
+  min-height: 0;
 }
-.price-card--featured {
-  background: linear-gradient(160deg, #ECF4EE 0%, #DCEEDF 100%);
-  border: 1.5px solid var(--c-green);
+.pricing__editorial {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: clamp(32px, 5vw, 96px);
 }
-.price-card__label {
+.pricing__copy { max-width: 40ch; }
+.pricing__hook {
+  font-family: var(--f-display);
+  font-weight: 500;
+  font-size: clamp(26px, 2.8vw, 46px);
+  line-height: 1.22;
+  letter-spacing: -0.02em;
+  color: var(--c-ink);
+  margin: 0;
+}
+.pricing__sub {
+  font-size: clamp(16px, 1.4vw, 21px);
+  line-height: 1.6;
+  color: var(--c-ink-2);
+  margin: 16px 0 0;
+}
+.pricing__cond {
+  font-family: var(--f-mono);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  line-height: 1.7;
+  color: var(--c-wood-d);
+  margin: 24px 0 0;
+}
+.pricing__price {
+  text-align: right;
+  white-space: nowrap;
+}
+.pricing__price-label {
   font-family: var(--f-mono);
   font-size: 12px;
   letter-spacing: 0.22em;
-  color: var(--c-wood-d);
   text-transform: uppercase;
-  margin-bottom: 28px;
-  display: flex;
-  align-items: center;
-  gap: 12px;
+  color: var(--c-green);
+  margin-bottom: 12px;
 }
-.price-card--featured .price-card__label { color: var(--c-green); }
-.price-card__badge {
-  display: inline-block;
-  background: var(--c-green);
-  color: #fff;
-  font-size: 10px;
-  letter-spacing: 0.18em;
-  padding: 4px 10px;
-  border-radius: 20px;
-  font-family: var(--f-mono);
-}
-.price-card__price {
+.pricing__amount {
   font-family: var(--f-display);
   font-weight: 500;
-  font-size: clamp(48px, 5.5vw, 88px);
-  line-height: 1;
+  font-size: clamp(76px, 11vw, 168px);
+  line-height: 0.88;
+  letter-spacing: -0.04em;
   color: var(--c-ink);
-  margin: 0;
-  letter-spacing: -0.03em;
 }
-.price-card__price .won {
-  font-size: 0.4em;
-  margin-left: 4px;
-  vertical-align: 0.5em;
+.pricing__amount .won {
+  font-size: 0.3em;
+  margin-left: 8px;
+  vertical-align: 0.6em;
   color: var(--c-ink-2);
   font-weight: 400;
 }
-.price-card__row {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  padding: 14px 0;
-  border-bottom: 1px dashed rgba(0,104,46,0.25);
-}
-.price-card__row:last-of-type { border-bottom: none; }
-.price-card__row .role {
-  font-family: var(--f-mono);
-  font-size: 12px;
-  letter-spacing: 0.16em;
-  color: var(--c-wood-d);
-}
-.price-card__row .amt {
-  font-family: var(--f-display);
-  font-weight: 500;
-  font-size: clamp(28px, 2.6vw, 40px);
-  color: var(--c-ink);
-  letter-spacing: -0.02em;
-}
-.price-card__row .amt .won {
-  font-size: 0.55em;
-  margin-left: 2px;
+.pricing__per {
+  font-size: clamp(13px, 1.1vw, 16px);
   color: var(--c-ink-2);
+  margin-top: 10px;
+  letter-spacing: 0.01em;
 }
-.price-card__note {
-  font-size: 13px;
-  color: var(--c-ink-2);
-  margin-top: 20px;
-  line-height: 1.5;
-}
-.pricing__footer {
-  display: flex;
-  justify-content: space-between;
-  font-family: var(--f-mono);
-  font-size: 12px;
-  letter-spacing: 0.14em;
-  color: var(--c-wood-d);
-  text-transform: uppercase;
-  padding-top: 16px;
+.pricing__rule {
+  border: 0;
   border-top: 1px solid var(--c-line);
+  margin: 0;
+}
+
+/* 멤버십 — 재정비 중(빠지는 톤) */
+.pricing__membership {
+  display: flex;
+  align-items: baseline;
+  gap: clamp(12px, 1.6vw, 24px);
+  flex-wrap: wrap;
+  font-family: var(--f-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--c-ink-3);
+}
+.pricing__membership .m-label {
+  color: var(--c-wood-d);
+  letter-spacing: 0.14em;
+}
+.pricing__membership .m-amt s {
+  color: var(--c-ink-3);
+  text-decoration-color: rgba(138, 132, 120, 0.6);
+}
+.pricing__membership .m-status {
+  margin-left: auto;
+  border: 1px dashed rgba(107, 79, 56, 0.4);
+  border-radius: 20px;
+  padding: 5px 12px;
+  color: var(--c-wood-d);
+  letter-spacing: 0.06em;
 }
 
 /* =========================================================
@@ -806,7 +879,10 @@ body::before {
     gap: 32px;
   }
   .studies__grid { grid-template-columns: repeat(2, 1fr); }
-  .pricing__grid { grid-template-columns: 1fr; }
+  .pricing__editorial { grid-template-columns: 1fr; gap: 24px; align-items: start; }
+  .pricing__price { text-align: left; }
+  .pricing__membership .m-status { margin-left: 0; }
+  .gallery { grid-template-columns: repeat(min(var(--cols, 3), 3), 1fr); }
   .progress { display: none; }
   .slide__big-numeral { display: none; }
 }

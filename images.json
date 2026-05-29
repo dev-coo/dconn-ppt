@@ -18,47 +18,84 @@
     "라운지 이전 모임들/KakaoTalk_Photo_2026-05-25-10-57-21 016.jpeg",
     "라운지 이전 모임들/KakaoTalk_Photo_2026-05-25-10-57-21 017.jpeg"
   ],
-  "activities": [
-    "세미나/세미나1.jpeg",
-    "세미나/세미나2.jpeg",
-    "세미나/세미나3.jpeg",
-    "세미나/세미나4.jpeg",
-    "봉사/KakaoTalk_Photo_2026-05-25-10-50-52.jpeg",
-    "봉사/KakaoTalk_Photo_2026-05-25-14-50-42 001.jpeg",
-    "봉사/KakaoTalk_Photo_2026-05-25-14-50-43 002.jpeg",
-    "봉사/KakaoTalk_Photo_2026-05-25-14-50-43 003.jpeg",
-    "봉사/KakaoTalk_Photo_2026-05-25-14-50-43 004.jpeg",
-    "봉사/KakaoTalk_Photo_2026-05-25-14-50-43 005.jpeg",
-    "봉사/KakaoTalk_Photo_2026-05-25-14-50-43 006.jpeg",
-    "봉사/KakaoTalk_Photo_2026-05-25-14-50-43 007.jpeg",
-    "봉사/KakaoTalk_Photo_2026-05-25-14-50-43 008.jpeg",
-    "봉사/KakaoTalk_Photo_2026-05-25-14-50-43 009.jpeg",
-    "봉사/KakaoTalk_Photo_2026-05-25-14-50-43 010.jpeg",
-    "봉사/KakaoTalk_Photo_2026-05-25-14-50-43 011.jpeg",
-    "봉사/KakaoTalk_Photo_2026-05-25-14-50-43 012.jpeg",
-    "봉사/KakaoTalk_Photo_2026-05-25-14-50-43 013.jpeg",
-    "봉사/KakaoTalk_Photo_2026-05-25-14-50-44 014.jpeg",
-    "각종행사/IMG_1862.jpg",
-    "각종행사/IMG_2298.jpg",
-    "각종행사/IMG_2310.jpg",
-    "각종행사/IMG_2312.jpg",
-    "각종행사/IMG_2324.jpg",
-    "각종행사/IMG_2601.jpg",
-    "각종행사/IMG_2606.jpg",
-    "각종행사/IMG_3797.jpg",
-    "월례회/KakaoTalk_Photo_2026-05-27-01-44-08 008.jpeg",
-    "월례회/KakaoTalk_Photo_2026-05-27-01-44-08 009.jpeg",
-    "월례회/KakaoTalk_Photo_2026-05-27-01-44-08 010.jpeg",
-    "25년 연말행사/IMG_2663.jpg",
-    "25년 연말행사/IMG_2667.jpg",
-    "25년 연말행사/IMG_2669.jpg",
-    "25년 연말행사/KakaoTalk_Photo_2026-05-27-01-44-12 016.jpeg",
-    "25년 연말행사/KakaoTalk_Photo_2026-05-27-01-44-17 023.jpeg",
-    "25년 연말행사/KakaoTalk_Photo_2026-05-27-01-44-18 025.jpeg",
-    "알고리즘스터디/IMG_1176.jpg",
-    "알고리즘스터디/IMG_1180.jpg",
-    "알고리즘스터디/IMG_1305.jpg",
-    "알고리즘스터디/IMG_1740.jpg",
-    "알고리즘스터디/IMG_2723.jpg"
+  "tracks": [
+    {
+      "key": "seminar",
+      "label": "세미나",
+      "tag": "SEMINAR",
+      "caption": "발표하고, 배우고, 나누고",
+      "photos": [
+        "세미나/세미나1.jpeg",
+        "세미나/세미나2.jpeg",
+        "세미나/세미나3.jpeg",
+        "세미나/세미나4.jpeg"
+      ]
+    },
+    {
+      "key": "algorithm",
+      "label": "알고리즘 스터디",
+      "tag": "ALGORITHM",
+      "caption": "매주 함께 푸는 문제들",
+      "photos": [
+        "알고리즘스터디/IMG_1176.jpg",
+        "알고리즘스터디/IMG_1180.jpg",
+        "알고리즘스터디/IMG_1305.jpg",
+        "알고리즘스터디/IMG_1740.jpg",
+        "알고리즘스터디/IMG_2723.jpg"
+      ]
+    },
+    {
+      "key": "events",
+      "label": "네트워킹 · 행사",
+      "tag": "NETWORKING",
+      "caption": "모이면 생기는 일들",
+      "photos": [
+        "각종행사/IMG_1862.jpg",
+        "각종행사/IMG_2298.jpg",
+        "각종행사/IMG_2310.jpg",
+        "각종행사/IMG_2312.jpg",
+        "각종행사/IMG_2324.jpg",
+        "각종행사/IMG_2601.jpg",
+        "각종행사/IMG_2606.jpg",
+        "각종행사/IMG_3797.jpg"
+      ]
+    },
+    {
+      "key": "monthly",
+      "label": "월례회",
+      "tag": "MONTHLY",
+      "caption": "한 달에 한 번, 다 같이",
+      "photos": [
+        "월례회/KakaoTalk_Photo_2026-05-27-01-44-08 008.jpeg",
+        "월례회/KakaoTalk_Photo_2026-05-27-01-44-08 009.jpeg",
+        "월례회/KakaoTalk_Photo_2026-05-27-01-44-08 010.jpeg"
+      ]
+    },
+    {
+      "key": "volunteer",
+      "label": "봉사",
+      "tag": "VOLUNTEER",
+      "caption": "코드 밖에서도, 함께",
+      "photos": [
+        "봉사/KakaoTalk_Photo_2026-05-25-10-50-52.jpeg",
+        "봉사/KakaoTalk_Photo_2026-05-25-14-50-43 005.jpeg",
+        "봉사/KakaoTalk_Photo_2026-05-25-14-50-43 010.jpeg",
+        "봉사/KakaoTalk_Photo_2026-05-25-14-50-43 013.jpeg"
+      ]
+    },
+    {
+      "key": "yearend",
+      "label": "연말 행사",
+      "tag": "YEAR-END",
+      "caption": "한 해를 마무리하며",
+      "photos": [
+        "25년 연말행사/IMG_2663.jpg",
+        "25년 연말행사/IMG_2667.jpg",
+        "25년 연말행사/IMG_2669.jpg",
+        "25년 연말행사/KakaoTalk_Photo_2026-05-27-01-44-12 016.jpeg",
+        "25년 연말행사/KakaoTalk_Photo_2026-05-27-01-44-17 023.jpeg",
+        "25년 연말행사/KakaoTalk_Photo_2026-05-27-01-44-18 025.jpeg"
+      ]
+    }
   ]
 }

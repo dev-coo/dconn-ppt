@@ -12,16 +12,8 @@
 </head>
 <body>
 
-  <!-- 좌측 세로 진행 인디케이터 -->
-  <nav class="progress" aria-label="슬라이드 진행">
-    <button data-go="1" aria-label="1번 슬라이드"></button>
-    <button data-go="2" aria-label="2번 슬라이드"></button>
-    <button data-go="3" aria-label="3번 슬라이드"></button>
-    <button data-go="4" aria-label="4번 슬라이드"></button>
-    <button data-go="5" aria-label="5번 슬라이드"></button>
-    <button data-go="6" aria-label="6번 슬라이드"></button>
-    <button data-go="7" aria-label="7번 슬라이드"></button>
-  </nav>
+  <!-- 좌측 세로 진행 인디케이터 — app.js가 슬라이드 수에 맞춰 생성 -->
+  <nav class="progress" aria-label="슬라이드 진행"></nav>
 
   <!-- 우측 하단 워터마크 -->
   <div class="watermark">DCONNECT</div>
@@ -29,7 +21,7 @@
   <!-- ============================================================
        슬라이드 1 — 인트로
        ============================================================ -->
-  <section class="slide slide--intro" data-slide="1">
+  <section class="slide slide--intro" data-slide="1" data-tag="INTRO">
     <span class="slide__big-numeral" aria-hidden="true">01</span>
     <div class="slide__chapter">01 / 07 — INTRO</div>
 
@@ -50,7 +42,7 @@
   <!-- ============================================================
        슬라이드 2 — 모각코란?
        ============================================================ -->
-  <section class="slide slide--what" data-slide="2" data-photo-section="lounge_meetings">
+  <section class="slide slide--what" data-slide="2" data-tag="WHAT" data-photo-section="lounge_meetings">
     <span class="slide__big-numeral" aria-hidden="true">02</span>
     <div class="slide__chapter">02 / 07 — WHAT</div>
 
@@ -82,80 +74,42 @@
   <!-- ============================================================
        슬라이드 3 — 무엇을 해왔나
        ============================================================ -->
-  <section class="slide slide--activities" data-slide="3" data-photo-section="activities">
+  <section class="slide slide--track" data-slide="3" data-tag="TRACK">
     <span class="slide__big-numeral" aria-hidden="true">03</span>
     <div class="slide__chapter">03 / 07 — TRACK</div>
 
     <div class="slide__inner">
-      <div class="activities__header reveal">
-        <h2>무엇을 해왔나</h2>
-        <div class="activities__count">RECORDS — <strong data-count></strong></div>
+      <div class="track__header reveal">
+        <h2>무엇을<br/>해왔나</h2>
+        <div class="track__count">RECORDS — <strong data-count></strong> PHOTOS</div>
       </div>
 
-      <div class="carousel reveal" data-carousel="activities">
-        <div class="carousel__track"></div>
-        <div class="carousel__counter">01 / —</div>
-        <button class="carousel__arrow carousel__arrow--prev" aria-label="이전 사진">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
-        </button>
-        <button class="carousel__arrow carousel__arrow--next" aria-label="다음 사진">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
-        </button>
-        <div class="carousel__nav"></div>
-      </div>
+      <p class="track__lead reveal">세미나부터 봉사·연말 행사까지, 모각코가 함께 쌓아온 기록들. 다음 장부터 카테고리별로 펼쳐봅니다.</p>
 
       <div class="chips reveal">
         <span class="chip">세미나</span>
-        <span class="chip">닷넷데브</span>
-        <span class="chip">무비나잇</span>
+        <span class="chip">알고리즘 스터디</span>
+        <span class="chip">네트워킹 · 행사</span>
         <span class="chip">월례회</span>
-        <span class="chip">사이드 프로젝트 지원사업</span>
-        <span class="chip">네트워킹 · MT</span>
         <span class="chip">봉사</span>
         <span class="chip">연말행사</span>
+        <span class="chip">닷넷데브</span>
+        <span class="chip">무비나잇</span>
         <span class="chip">해커톤</span>
       </div>
     </div>
   </section>
 
   <!-- ============================================================
-       슬라이드 4 — 스터디
+       카테고리 갤러리 슬라이드 — app.js가 images.json.tracks 로부터
+       이 마커 바로 앞에 자동 삽입합니다.
        ============================================================ -->
-  <section class="slide slide--studies" data-slide="4">
-    <span class="slide__big-numeral" aria-hidden="true">04</span>
-    <div class="slide__chapter">04 / 07 — STUDIES</div>
-
-    <div class="slide__inner">
-      <div class="studies__header reveal">
-        <h2>스터디</h2>
-        <p class="lead">함께 만들어온 학습들</p>
-      </div>
-
-      <div class="studies__grid">
-        <article class="study reveal">
-          <div class="study__num">S — 01</div>
-          <h3 class="study__name">알고리즘</h3>
-        </article>
-        <article class="study reveal">
-          <div class="study__num">S — 02</div>
-          <h3 class="study__name">인증</h3>
-        </article>
-        <article class="study reveal">
-          <div class="study__num">S — 03</div>
-          <h3 class="study__name">Rust</h3>
-        </article>
-        <article class="study reveal">
-          <div class="study__num">S — 04</div>
-          <h3 class="study__name">Google ADK</h3>
-        </article>
-      </div>
-    </div>
-  </section>
+  <div data-gallery-anchor hidden></div>
 
   <!-- ============================================================
-       슬라이드 5 — 라운지J 이용 안내
+       라운지J 이용 안내
        ============================================================ -->
-  <section class="slide slide--pricing" data-slide="5">
+  <section class="slide slide--pricing" data-slide="5" data-tag="JOIN">
     <span class="slide__big-numeral" aria-hidden="true">05</span>
     <div class="slide__chapter">05 / 07 — JOIN</div>
 
@@ -165,37 +119,27 @@
         <p class="lead">이용 안내</p>
       </div>
 
-      <div class="pricing__grid">
-        <article class="price-card reveal">
-          <div>
-            <div class="price-card__label">DAY PASS</div>
-            <h3 class="price-card__price">6,000<span class="won">원</span></h3>
+      <div class="pricing__body">
+        <div class="pricing__editorial reveal">
+          <div class="pricing__copy">
+            <p class="pricing__hook">카페 종일이면<br/>만 원이 훌쩍 넘죠.</p>
+            <p class="pricing__sub">커피값·자리값 부담은 덜고,<br/>네트워킹은 편하게.</p>
+            <p class="pricing__cond">오전 10시 – 오후 8시 종일 · 단톡방 투표일에 한해 일반 입장</p>
           </div>
-          <p class="price-card__note">종일 이용 · 단톡방 투표일에 한해 일반 입장</p>
-        </article>
-
-        <article class="price-card price-card--featured reveal">
-          <div>
-            <div class="price-card__label">
-              <span>MEMBERSHIP · 4 WEEKS</span>
-              <span class="price-card__badge">RECOMMENDED</span>
-            </div>
-            <div class="price-card__row">
-              <span class="role">일반</span>
-              <span class="amt">63,000<span class="won">원</span></span>
-            </div>
-            <div class="price-card__row">
-              <span class="role">학생</span>
-              <span class="amt">55,000<span class="won">원</span></span>
-            </div>
+          <div class="pricing__price">
+            <div class="pricing__price-label">DAY PASS · NOW OPEN</div>
+            <div class="pricing__amount">6,000<span class="won">원</span></div>
+            <div class="pricing__per">/ 하루 · 10:00 – 20:00</div>
           </div>
-          <p class="price-card__note">평일 키 제공 · 무제한 이용</p>
-        </article>
-      </div>
+        </div>
 
-      <div class="pricing__footer reveal">
-        <span>OPEN — 10:00</span>
-        <span>CLOSE — 20:00</span>
+        <hr class="pricing__rule reveal" />
+
+        <div class="pricing__membership reveal">
+          <span class="m-label">MEMBERSHIP · 4 WEEKS</span>
+          <span class="m-amt"><s>63,000 / 55,000원</s></span>
+          <span class="m-status">재정비를 위해 모집 일시중단</span>
+        </div>
       </div>
     </div>
   </section>
@@ -203,7 +147,7 @@
   <!-- ============================================================
        슬라이드 6 — 모각 캠프!
        ============================================================ -->
-  <section class="slide slide--camp" data-slide="6">
+  <section class="slide slide--camp" data-slide="6" data-tag="CAMP">
     <span class="slide__big-numeral" aria-hidden="true">06</span>
     <div class="slide__chapter">06 / 07 — CAMP</div>
 
@@ -241,7 +185,7 @@
   <!-- ============================================================
        슬라이드 7 — 지금 신청 (QR)
        ============================================================ -->
-  <section class="slide slide--apply" data-slide="7">
+  <section class="slide slide--apply" data-slide="7" data-tag="APPLY">
     <span class="slide__big-numeral" aria-hidden="true">07</span>
     <div class="slide__chapter">07 / 07 — APPLY</div>
 
